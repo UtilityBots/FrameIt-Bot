@@ -18,6 +18,7 @@ bot = commands.Bot(command_prefix='!', intents=intents)
 @bot.event
 async def on_ready():
     print(f'Logged on as {bot.user}!')
+    await bot.load_extension('commands.setup')
 
 @bot.event
 async def on_message(message):
@@ -43,6 +44,8 @@ async def on_message(message):
                 # 4. Envoi de l'Embed sur Discord
                 await message.channel.send(embed=embed)  
     await bot.process_commands(message) 
+    
+
                 
 @bot.command()
 async def ping(ctx):
